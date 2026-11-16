@@ -1,0 +1,6 @@
+# Regras de análise estática verificadas por `flutter analyze`.
+# Conjunto recomendado pelo pacote flutter_lints.
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:

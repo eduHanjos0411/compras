@@ -1,0 +1,54 @@
+# Arquivos gerados pelo sistema operacional e por editores
+.DS_Store
+*.swp
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# Dart e Flutter
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Símbolos e ofuscação
+app.*.symbols
+app.*.map.json
+
+# Android
+/android/app/debug
+/android/app/profile
+/android/app/release
+/android/.gradle/
+/android/captures/
+/android/gradlew
+/android/gradlew.bat
+/android/gradle/wrapper/gradle-wrapper.jar
+/android/local.properties
+/android/**/GeneratedPluginRegistrant.java
+/android/.kotlin/
+*.jks
+*.keystore
+key.properties
+
+# APKs ficam na release do GitHub, não no repositório
+*.apk
+*.aab
+
+# Banco copiado do aparelho para inspeção (§5.3)
+*.db
+*.db-wal
+*.db-shm

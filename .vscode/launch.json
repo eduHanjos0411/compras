@@ -1,0 +1,8 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "compras (debug)", "request": "launch", "type": "dart" },
+    { "name": "compras (profile)", "request": "launch", "type": "dart", "flutterMode": "profile" },
+    { "name": "compras (release)", "request": "launch", "type": "dart", "flutterMode": "release" }
+  ]
+}
