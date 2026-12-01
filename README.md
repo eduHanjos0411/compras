@@ -1,6 +1,6 @@
 # Compras: lista de compras com SQLite e arquitetura em camadas
 
-Aplicativo Flutter para Android, feito a partir do tutorial integrador da **Aula 15** de Desenvolvimento para Dispositivos Móveis. Ele refaz a lista de compras da Aula 9 com arquitetura em camadas, gerenciamento de estado com Riverpod, banco SQLite, sincronização com um servidor simulado, navegação declarativa com ligação profunda e um canal de plataforma em Kotlin.
+Aplicativo Flutter para Android, feito a partir do tutorial integrador da **Aula 15** de Desenvolvimento para Dispositivos Móveis. Esta versão é uma lista de compras de peças de computador (processador, placa-mãe, memória, placa de vídeo etc.). Ela refaz a lista de compras da Aula 12 com arquitetura em camadas, gerenciamento de estado com Riverpod, banco SQLite, sincronização com um servidor simulado, navegação declarativa com ligação profunda e um canal de plataforma em Kotlin.
 
 > **Download do APK:** [Releases](../../releases/latest) (arquivo `compras-eduardoanjos-v1.0.0.apk`)
 
@@ -27,7 +27,7 @@ Aplicativo Flutter para Android, feito a partir do tutorial integrador da **Aula
 
 ## Arquitetura
 
-O aplicativo usa **arquitetura em camadas** (Aula 12), com três camadas e dependências que sempre apontam para o domínio:
+O aplicativo usa **arquitetura em camadas** (Aula 11), com três camadas e dependências que sempre apontam para o domínio:
 
 ```text
 ┌──────────────────────── Apresentação ────────────────────────┐
@@ -143,4 +143,4 @@ adb shell am start -W -a android.intent.action.VIEW -d "compras://app/item/1" br
 
 ## Autoria
 
-Eduardo Anjos, Desenvolvimento para Dispositivos Móveis, 2026.
+Eduardo Henrique Vieira dos Anjos (matrícula 242016600017), Desenvolvimento para Dispositivos Móveis, 2026.
