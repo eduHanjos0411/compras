@@ -1,5 +1,9 @@
 # Regras de análise estática verificadas por `flutter analyze`.
 # Conjunto recomendado pelo pacote flutter_lints.
+analyzer:
+  exclude:
+    - build/**
+    - android/**
 include: package:flutter_lints/flutter.yaml
 
 linter:
