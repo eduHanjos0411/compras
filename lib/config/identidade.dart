@@ -16,19 +16,30 @@ abstract final class Identidade {
 
   /// Frase curta que descreve o propósito do aplicativo.
   static const descricao =
-      'Lista de compras com armazenamento local em SQLite e envio posterior '
-      'ao servidor.';
+      'Lista de compras de peças de computador para montagem e upgrade, com '
+      'armazenamento local em SQLite e envio posterior ao servidor.';
 
   static const turma = 'Desenvolvimento para Dispositivos Móveis — 2026';
 
-  // TODO(autoria): completar com o nome completo e a matrícula reais.
   static const integrantes = [
-    Integrante(nome: 'Eduardo Anjos', matricula: '000000000'),
+    Integrante(
+      nome: 'Eduardo Henrique Vieira dos Anjos',
+      matricula: '242016600017',
+    ),
   ];
 
-  /// Cor semente do tema (Aula 10): o Material 3 deriva a paleta a partir dela.
-  static const corSemente = Color(0xFF2E7D32);
+  /// Cor semente do tema (Aula 9): o Material 3 deriva a paleta a partir dela.
+  static const corSemente = Color(0xFF6A1B9A);
 
   /// Categorias oferecidas no formulário. A primeira é o valor padrão.
-  static const categorias = ['Hortifrúti', 'Mercearia', 'Limpeza', 'Higiene'];
+  static const categorias = [
+    'Processador',
+    'Placa-mãe',
+    'Memória RAM',
+    'Armazenamento',
+    'Placa de vídeo',
+    'Fonte',
+    'Gabinete',
+    'Periféricos',
+  ];
 }
