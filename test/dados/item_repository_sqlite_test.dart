@@ -25,7 +25,7 @@ void main() {
     final data = DateTime(2026, 3, 1);
     return Item(
       nome: nome,
-      categoria: 'Mercearia',
+      categoria: 'Processador',
       criadoEm: data,
       atualizadoEm: data,
     );
@@ -33,21 +33,22 @@ void main() {
 
   test('insere e lê de volta todos os campos', () async {
     final salvo = await repositorio.salvar(
-      novo('Café').copyWith(quantidade: 2, observacao: 'Torra média'),
+      novo('Placa de vídeo RTX 4060')
+          .copyWith(quantidade: 2, observacao: 'Modelo com 8 GB'),
     );
     expect(salvo.id, isNotNull);
 
     final lido = (await repositorio.listar()).single;
     expect(lido.id, salvo.id);
-    expect(lido.nome, 'Café');
+    expect(lido.nome, 'Placa de vídeo RTX 4060');
     expect(lido.quantidade, 2);
-    expect(lido.observacao, 'Torra média');
+    expect(lido.observacao, 'Modelo com 8 GB');
     expect(lido.comprado, isFalse);
     expect(lido.sincronizado, isFalse);
   });
 
   test('atualiza um item existente sem duplicá-lo', () async {
-    final salvo = await repositorio.salvar(novo('Leite'));
+    final salvo = await repositorio.salvar(novo('Memória DDR5 16 GB'));
     await repositorio.salvar(salvo.copyWith(comprado: true));
 
     final itens = await repositorio.listar();
@@ -56,25 +57,25 @@ void main() {
   });
 
   test('exclui pelo id', () async {
-    final salvo = await repositorio.salvar(novo('Pão'));
+    final salvo = await repositorio.salvar(novo('Cooler'));
     await repositorio.excluir(salvo.id!);
     expect(await repositorio.listar(), isEmpty);
   });
 
   test('marca como enviada a versão que foi enviada', () async {
-    await repositorio.salvar(novo('Sal'));
+    await repositorio.salvar(novo('Pasta térmica'));
     final enviado = (await repositorio.listarNaoSincronizados()).single;
     await repositorio.marcarComoSincronizado(enviado);
     expect(await repositorio.listarNaoSincronizados(), isEmpty);
   });
 
   test('não marca como enviada uma versão alterada durante o envio', () async {
-    final salvo = await repositorio.salvar(novo('Ovos'));
+    final salvo = await repositorio.salvar(novo('SSD NVMe 1 TB'));
     final enviado = (await repositorio.listarNaoSincronizados()).single;
 
     // Alteração feita depois da leitura para envio e antes da confirmação.
     await Future<void>.delayed(const Duration(milliseconds: 5));
-    await repositorio.salvar(salvo.copyWith(quantidade: 12));
+    await repositorio.salvar(salvo.copyWith(quantidade: 4));
     await repositorio.marcarComoSincronizado(enviado);
 
     expect(await repositorio.listarNaoSincronizados(), hasLength(1));

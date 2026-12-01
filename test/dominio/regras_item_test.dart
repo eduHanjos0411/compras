@@ -34,7 +34,7 @@ void main() {
     });
 
     test('aceita nome válido, ignorando espaços nas pontas', () {
-      expect(validarNome('  Café  '), isNull);
+      expect(validarNome('  Mouse  '), isNull);
     });
   });
 
@@ -52,16 +52,16 @@ void main() {
 
   test('ordena itens a comprar primeiro, depois por categoria e nome', () {
     final ordenados = ordenarParaExibicao([
-      _item('Sabão', 'Limpeza', comprado: true),
-      _item('Feijão', 'Mercearia'),
-      _item('Alface', 'Hortifrúti'),
-      _item('Arroz', 'Mercearia'),
+      _item('Gabinete ATX', 'Gabinete', comprado: true),
+      _item('Ryzen 5 7600', 'Processador'),
+      _item('SSD NVMe 1 TB', 'Armazenamento'),
+      _item('Core i5 14400F', 'Processador'),
     ]);
     expect(ordenados.map((item) => item.nome).toList(), [
-      'Alface',
-      'Arroz',
-      'Feijão',
-      'Sabão',
+      'SSD NVMe 1 TB',
+      'Core i5 14400F',
+      'Ryzen 5 7600',
+      'Gabinete ATX',
     ]);
   });
 

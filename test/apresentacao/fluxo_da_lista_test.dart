@@ -13,8 +13,8 @@ void main() {
     final repositorio = RepositorioEmMemoria([
       Item(
         id: 1,
-        nome: 'Arroz',
-        categoria: 'Mercearia',
+        nome: 'Ryzen 5 7600',
+        categoria: 'Processador',
         criadoEm: data,
         atualizadoEm: data,
       ),
@@ -31,7 +31,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Arroz'), findsOneWidget);
+    expect(find.text('Ryzen 5 7600'), findsOneWidget);
 
     // Salvar sem nome: a regra de domínio recusa e a mensagem aparece.
     await tester.tap(find.text('Novo item'));
@@ -41,10 +41,10 @@ void main() {
     expect(find.text('Informe o nome do item.'), findsOneWidget);
 
     // Com nome preenchido, o item é salvo e a lista volta a ser exibida.
-    await tester.enterText(find.byType(TextFormField).first, 'Café');
+    await tester.enterText(find.byType(TextFormField).first, 'Mouse gamer');
     await tester.tap(find.text('Adicionar à lista'));
     await tester.pumpAndSettle();
-    expect(find.text('Café'), findsOneWidget);
-    expect(find.text('Arroz'), findsOneWidget);
+    expect(find.text('Mouse gamer'), findsOneWidget);
+    expect(find.text('Ryzen 5 7600'), findsOneWidget);
   });
 }
